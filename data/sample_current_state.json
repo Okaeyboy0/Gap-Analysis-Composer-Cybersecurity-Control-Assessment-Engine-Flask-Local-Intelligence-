@@ -1,0 +1,46 @@
+[
+  { "control": "ISMS", "implemented": false, "maturity": "missing" },
+  { "control": "Information Classification", "implemented": true, "maturity": "partial" },
+  { "control": "Security Framework Alignment", "implemented": true, "maturity": "partial" },
+  { "control": "Risk Assessment", "implemented": true, "maturity": "partial" },
+  { "control": "Security Incident Reporting", "implemented": true, "maturity": "partial" },
+
+  { "control": "Access Control", "implemented": true, "maturity": "partial" },
+  { "control": "MFA", "implemented": false, "maturity": "missing" },
+  { "control": "Account Lifecycle Management", "implemented": false, "maturity": "missing" },
+  { "control": "Access Reviews", "implemented": false, "maturity": "missing" },
+  { "control": "Shared Account Restriction", "implemented": true, "maturity": "weak" },
+
+  { "control": "Logging", "implemented": true, "maturity": "partial" },
+  { "control": "Log Retention", "implemented": false, "maturity": "missing" },
+
+  { "control": "Acceptable Use", "implemented": true, "maturity": "partial" },
+  { "control": "Change Management", "implemented": true, "maturity": "weak" },
+
+  { "control": "Vulnerability Management", "implemented": true, "maturity": "partial" },
+  { "control": "Patch Management", "implemented": false, "maturity": "missing" },
+  { "control": "Penetration Testing", "implemented": false, "maturity": "missing" },
+  { "control": "Asset Inventory", "implemented": true, "maturity": "partial" },
+
+  { "control": "Data Protection", "implemented": true, "maturity": "partial" },
+  { "control": "Encryption", "implemented": true, "maturity": "partial" },
+  { "control": "Data Subject Rights", "implemented": false, "maturity": "missing" },
+  { "control": "Breach Notification", "implemented": false, "maturity": "missing" },
+  { "control": "Data Retention", "implemented": true, "maturity": "weak" },
+
+  { "control": "Cloud Security", "implemented": true, "maturity": "partial" },
+  { "control": "Cloud Misconfiguration Monitoring", "implemented": false, "maturity": "missing" },
+  { "control": "Backups", "implemented": false, "maturity": "missing" },
+
+  { "control": "Incident Response", "implemented": true, "maturity": "partial" },
+  { "control": "Incident Classification", "implemented": false, "maturity": "missing" },
+  { "control": "Chain of Custody", "implemented": false, "maturity": "missing" },
+
+  { "control": "Business Continuity", "implemented": false, "maturity": "missing" },
+  { "control": "Disaster Recovery", "implemented": false, "maturity": "missing" },
+
+  { "control": "Physical Security", "implemented": true, "maturity": "weak" },
+  { "control": "Visitor Management", "implemented": false, "maturity": "missing" },
+  { "control": "CCTV Retention", "implemented": false, "maturity": "missing" },
+  { "control": "Equipment Removal Control", "implemented": true, "maturity": "weak" }
+]

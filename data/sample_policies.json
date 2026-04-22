@@ -1,0 +1,308 @@
+[
+  {
+    "control": "ISMS",
+    "required": true,
+    "description": "The organisation shall maintain an Information Security Management System (ISMS).",
+    "scope": "organization-wide",
+    "target_value": "maintained",
+    "weight": 5,
+    "evidence": ["The organisation shall maintain an Information Security Management System (ISMS)."]
+  },
+  {
+    "control": "Information Classification",
+    "required": true,
+    "description": "All information must be classified and handled according to its sensitivity.",
+    "scope": "all information assets",
+    "target_value": "classified by sensitivity",
+    "weight": 4,
+    "evidence": ["All information must be classified and handled according to its sensitivity."]
+  },
+  {
+    "control": "Risk Assessment",
+    "required": true,
+    "description": "Annual risk assessments must be conducted and documented.",
+    "scope": "organization-wide",
+    "target_value": "performed and documented",
+    "weight": 5,
+    "evidence": ["Annual risk assessments must be conducted and documented."]
+  },
+  {
+    "control": "Security Incident Reporting",
+    "required": true,
+    "description": "All security incidents must be reported immediately to the Security Team.",
+    "scope": "all staff and systems",
+    "target_value": "immediate incident reporting",
+    "weight": 5,
+    "evidence": ["All security incidents must be reported immediately to the Security Team."]
+  },
+  {
+    "control": "Access Control",
+    "required": true,
+    "description": "Access must follow the principle of least privilege.",
+    "scope": "all users",
+    "target_value": "least privilege",
+    "weight": 5,
+    "evidence": ["Access must follow the principle of least privilege."]
+  },
+  {
+    "control": "MFA",
+    "required": true,
+    "description": "Multi-Factor Authentication (MFA) is mandatory for all remote and privileged accounts.",
+    "scope": "remote and privileged accounts",
+    "target_value": "enabled",
+    "weight": 5,
+    "evidence": ["Multi-Factor Authentication (MFA) is mandatory for all remote and privileged accounts."]
+  },
+  {
+    "control": "Account Lifecycle Management",
+    "required": true,
+    "description": "Accounts inactive for 30 days must be disabled.",
+    "scope": "all user accounts",
+    "target_value": "inactive accounts disabled after 30 days",
+    "weight": 4,
+    "evidence": ["Accounts inactive for 30 days must be disabled."]
+  },
+  {
+    "control": "Access Reviews",
+    "required": true,
+    "description": "Access rights must be reviewed quarterly.",
+    "scope": "all access rights",
+    "target_value": "quarterly review",
+    "weight": 4,
+    "evidence": ["Access rights must be reviewed quarterly."]
+  },
+  {
+    "control": "Shared Account Restriction",
+    "required": true,
+    "description": "Shared accounts are prohibited unless formally approved.",
+    "scope": "all accounts",
+    "target_value": "shared accounts prohibited",
+    "weight": 4,
+    "evidence": ["Shared accounts are prohibited unless formally approved."]
+  },
+  {
+    "control": "Logging",
+    "required": true,
+    "description": "All incidents must be logged and investigated.",
+    "scope": "all incidents",
+    "target_value": "logged and investigated",
+    "weight": 4,
+    "evidence": ["All incidents must be logged and investigated."]
+  },
+  {
+    "control": "Log Retention",
+    "required": true,
+    "description": "Audit logs must be retained for a minimum of 12 months.",
+    "scope": "audit and security logs",
+    "target_value": "logs retained 12 months",
+    "weight": 4,
+    "evidence": ["Audit logs must be retained for a minimum of 12 months."]
+  },
+  {
+    "control": "Acceptable Use",
+    "required": true,
+    "description": "Company systems must be used for authorised business purposes only.",
+    "scope": "all users and devices",
+    "target_value": "acceptable use enforced",
+    "weight": 3,
+    "evidence": ["Company systems must be used for authorised business purposes only."]
+  },
+  {
+    "control": "Change Management",
+    "required": true,
+    "description": "All changes must be logged in the Change Management System.",
+    "scope": "all systems and services",
+    "target_value": "controlled and approved changes",
+    "weight": 4,
+    "evidence": ["All changes must be logged in the Change Management System."]
+  },
+  {
+    "control": "Vulnerability Management",
+    "required": true,
+    "description": "Monthly vulnerability scans must be performed.",
+    "scope": "servers, endpoints, applications, cloud, network",
+    "target_value": "vulnerabilities identified and remediated",
+    "weight": 5,
+    "evidence": ["Monthly vulnerability scans must be performed."]
+  },
+  {
+    "control": "Patch Management",
+    "required": true,
+    "description": "Critical vulnerabilities must be patched within 14 days.",
+    "scope": "systems and applications",
+    "target_value": "timely patching",
+    "weight": 5,
+    "evidence": ["Critical vulnerabilities must be patched within 14 days."]
+  },
+  {
+    "control": "Penetration Testing",
+    "required": true,
+    "description": "Annual penetration testing is required.",
+    "scope": "organization systems",
+    "target_value": "annual penetration testing",
+    "weight": 4,
+    "evidence": ["Annual penetration testing is required."]
+  },
+  {
+    "control": "Asset Inventory",
+    "required": true,
+    "description": "An asset inventory must be maintained and updated quarterly.",
+    "scope": "all technology assets",
+    "target_value": "maintained and updated",
+    "weight": 4,
+    "evidence": ["An asset inventory must be maintained and updated quarterly."]
+  },
+  {
+    "control": "Data Protection",
+    "required": true,
+    "description": "Data collection must be lawful, fair, and transparent.",
+    "scope": "personal and sensitive data",
+    "target_value": "privacy compliance",
+    "weight": 5,
+    "evidence": ["Data collection must be lawful, fair, and transparent."]
+  },
+  {
+    "control": "Encryption",
+    "required": true,
+    "description": "Personal data must be encrypted at rest and in transit.",
+    "scope": "personal and sensitive data",
+    "target_value": "encrypted at rest and in transit",
+    "weight": 5,
+    "evidence": ["Personal data must be encrypted at rest and in transit."]
+  },
+  {
+    "control": "Data Subject Rights",
+    "required": true,
+    "description": "Data subjects have rights to access, correct, and delete their data.",
+    "scope": "personal data subjects",
+    "target_value": "data subject rights supported",
+    "weight": 4,
+    "evidence": ["Data subjects have rights to access, correct, and delete their data."]
+  },
+  {
+    "control": "Breach Notification",
+    "required": true,
+    "description": "Data breaches must be reported within 72 hours.",
+    "scope": "personal data breaches",
+    "target_value": "72-hour breach notification",
+    "weight": 5,
+    "evidence": ["Data breaches must be reported within 72 hours."]
+  },
+  {
+    "control": "Data Retention",
+    "required": true,
+    "description": "Data must not be retained longer than necessary.",
+    "scope": "all retained data",
+    "target_value": "retention limited by policy",
+    "weight": 4,
+    "evidence": ["Data must not be retained longer than necessary."]
+  },
+  {
+    "control": "Cloud Security",
+    "required": true,
+    "description": "Cloud providers must meet industry security standards.",
+    "scope": "all cloud environments",
+    "target_value": "secure cloud use",
+    "weight": 4,
+    "evidence": ["Cloud providers must meet industry security standards (ISO 27001, SOC 2)."]
+  },
+  {
+    "control": "Cloud Misconfiguration Monitoring",
+    "required": true,
+    "description": "Misconfigurations must be monitored and remediated promptly.",
+    "scope": "cloud services",
+    "target_value": "misconfigurations monitored and remediated",
+    "weight": 4,
+    "evidence": ["Misconfigurations must be monitored and remediated promptly."]
+  },
+  {
+    "control": "Backups",
+    "required": true,
+    "description": "Backups must be performed daily and tested quarterly.",
+    "scope": "critical systems and data",
+    "target_value": "daily backups with quarterly tests",
+    "weight": 5,
+    "evidence": ["Backups must be performed daily and tested quarterly."]
+  },
+  {
+    "control": "Incident Response",
+    "required": true,
+    "description": "An Incident Response Team (IRT) must be maintained.",
+    "scope": "all incidents",
+    "target_value": "formal incident response process",
+    "weight": 5,
+    "evidence": ["An Incident Response Team (IRT) must be maintained."]
+  },
+  {
+    "control": "Incident Classification",
+    "required": true,
+    "description": "Incidents must be classified by severity.",
+    "scope": "all incidents",
+    "target_value": "severity classification",
+    "weight": 4,
+    "evidence": ["Incidents must be classified by severity."]
+  },
+  {
+    "control": "Chain of Custody",
+    "required": true,
+    "description": "Evidence must be preserved following chain-of-custody procedures.",
+    "scope": "incident evidence",
+    "target_value": "evidence preserved properly",
+    "weight": 4,
+    "evidence": ["Evidence must be preserved following chain-of-custody procedures."]
+  },
+  {
+    "control": "Business Continuity",
+    "required": true,
+    "description": "Business Impact Analysis (BIA) must be conducted annually.",
+    "scope": "critical business processes",
+    "target_value": "continuity planning",
+    "weight": 5,
+    "evidence": ["Business Impact Analysis (BIA) must be conducted annually."]
+  },
+  {
+    "control": "Disaster Recovery",
+    "required": true,
+    "description": "Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO) must be defined.",
+    "scope": "critical IT systems",
+    "target_value": "tested recovery capability",
+    "weight": 5,
+    "evidence": ["Recovery Time Objectives (RTO) and Recovery Point Objectives (RPO) must be defined."]
+  },
+  {
+    "control": "Physical Security",
+    "required": true,
+    "description": "Access to restricted areas must require ID badges or biometric controls.",
+    "scope": "facilities and physical assets",
+    "target_value": "badge or biometric access",
+    "weight": 4,
+    "evidence": ["Access to restricted areas must require ID badges or biometric controls."]
+  },
+  {
+    "control": "Visitor Management",
+    "required": true,
+    "description": "Visitors must be escorted at all times.",
+    "scope": "all facilities",
+    "target_value": "escorted visitors",
+    "weight": 3,
+    "evidence": ["Visitors must be escorted at all times."]
+  },
+  {
+    "control": "CCTV Retention",
+    "required": true,
+    "description": "CCTV must be operational and retained for 30 days.",
+    "scope": "physical security monitoring",
+    "target_value": "30-day cctv retention",
+    "weight": 3,
+    "evidence": ["CCTV must be operational and retained for 30 days."]
+  },
+  {
+    "control": "Equipment Removal Control",
+    "required": true,
+    "description": "Equipment must not be removed without authorisation.",
+    "scope": "company equipment",
+    "target_value": "authorized removal only",
+    "weight": 3,
+    "evidence": ["Equipment must not be removed without authorisation."]
+  }
+]

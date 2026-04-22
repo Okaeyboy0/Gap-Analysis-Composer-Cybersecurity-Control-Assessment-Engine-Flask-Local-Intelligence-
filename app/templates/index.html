@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-panel reveal">
+    <div class="hero-panel__content">
+        <span class="hero-tag">Massive Demo Workbench</span>
+        <h2>Build, Compare, Visualize, and Showcase Your Gap Analysis Engine</h2>
+        <p>
+            This local-library version is built to be large, visual, optional, modular, and GitHub-ready.
+            Paste policy text, upload policy files, tune current-state mappings, and generate a multi-section
+            dashboard with charts, domains, priorities, and detailed findings.
+        </p>
+        <div class="hero-panel__actions">
+            <a class="btn-primary" href="#policy-lab">Open Policy Lab</a>
+            <a class="btn-secondary" href="{{ url_for('main.dashboard') }}">View Demo Dashboard</a>
+        </div>
+    </div>
+
+    <div class="hero-panel__stack">
+        <article class="mini-feature mini-feature--purple">
+            <h3>Local Parsing Library</h3>
+            <p>Expanded control library with domains, scope inference, target extraction, and evidence grouping.</p>
+        </article>
+        <article class="mini-feature mini-feature--cyan">
+            <h3>Visual Dashboard</h3>
+            <p>Sections for overview, charts, priorities, domains, extracted controls, detailed findings, and current environment.</p>
+        </article>
+        <article class="mini-feature mini-feature--orange">
+            <h3>Demo-First Design</h3>
+            <p>Built for portfolio presentation, GitHub upload, and future extension without relying on external APIs.</p>
+        </article>
+    </div>
+</section>
+
+{% if error_message %}
+<section class="content-card reveal">
+    <div class="alert-banner">
+        {{ error_message }}
+    </div>
+</section>
+{% endif %}
+
+<section class="section-nav reveal">
+    <a href="#policy-lab">Policy Lab</a>
+    <a href="#current-state-designer">Current State Designer</a>
+    <a href="#upload-lab">Upload Lab</a>
+    <a href="#feature-grid">Feature Grid</a>
+</section>
+
+<form method="POST" action="{{ url_for('main.analyze-policy-text') if false else url_for('main.analyze_policy_text') }}" class="analysis-master-form">
+    <section id="policy-lab" class="workspace-grid reveal">
+        <article class="content-card card--large">
+            <div class="section-header">
+                <span class="section-kicker">Section 01</span>
+                <h3>Policy Lab</h3>
+                <p>Paste a real policy, compliance standard excerpt, or internal control document below.</p>
+            </div>
+
+            <label for="policy_text" class="field-label">Policy Text</label>
+            <textarea
+                id="policy_text"
+                name="policy_text"
+                rows="18"
+                class="field-textarea"
+                placeholder="Paste your policy text here..."
+            >{{ previous_policy_text if previous_policy_text else '' }}</textarea>
+
+            <div class="form-actions">
+                <button class="btn-primary" type="submit">Run Local Analysis</button>
+                <a class="btn-secondary" href="{{ url_for('main.dashboard') }}">Open Demo Dashboard</a>
+            </div>
+        </article>
+
+        <article id="current-state-designer" class="content-card">
+            <div class="section-header">
+                <span class="section-kicker">Section 02</span>
+                <h3>Current State Designer</h3>
+                <p>Set your present maturity for each supported control. These values travel with the policy analysis request.</p>
+            </div>
+
+            <div class="state-grid">
+                {% for control in control_names %}
+                    {% set selected_value = current_state_values.get(control, 'missing') %}
+                    <div class="state-item-card">
+                        <label for="state_{{ control }}">{{ control }}</label>
+                        <select id="state_{{ control }}" name="state_{{ control }}">
+                            <option value="missing" {% if selected_value == 'missing' %}selected{% endif %}>Missing</option>
+                            <option value="partial" {% if selected_value == 'partial' %}selected{% endif %}>Partial</option>
+                            <option value="weak" {% if selected_value == 'weak' %}selected{% endif %}>Weak</option>
+                            <option value="compliant" {% if selected_value == 'compliant' %}selected{% endif %}>Compliant</option>
+                        </select>
+                    </div>
+                {% endfor %}
+            </div>
+        </article>
+    </section>
+</form>
+
+<section id="upload-lab" class="workspace-grid reveal">
+    <article class="content-card">
+        <div class="section-header">
+            <span class="section-kicker">Section 03</span>
+            <h3>Upload Lab</h3>
+            <p>Upload TXT or JSON policy content to run the same local-library workflow.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('main.analyze_policy_file') }}" enctype="multipart/form-data" class="stack-form">
+            <label for="policy_file" class="field-label">Policy File</label>
+            <input id="policy_file" name="policy_file" type="file" class="field-input" accept=".txt,.json">
+
+            <div class="state-grid compact-grid">
+                {% for control in control_names %}
+                    {% set selected_value = current_state_values.get(control, 'missing') %}
+                    <div class="state-item-card">
+                        <label for="upload_state_{{ control }}">{{ control }}</label>
+                        <select id="upload_state_{{ control }}" name="state_{{ control }}">
+                            <option value="missing" {% if selected_value == 'missing' %}selected{% endif %}>Missing</option>
+                            <option value="partial" {% if selected_value == 'partial' %}selected{% endif %}>Partial</option>
+                            <option value="weak" {% if selected_value == 'weak' %}selected{% endif %}>Weak</option>
+                            <option value="compliant" {% if selected_value == 'compliant' %}selected{% endif %}>Compliant</option>
+                        </select>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="form-actions">
+                <button class="btn-primary" type="submit">Analyze Uploaded File</button>
+            </div>
+        </form>
+    </article>
+
+    <article class="content-card">
+        <div class="section-header">
+            <span class="section-kicker">Section 04</span>
+            <h3>Optional Demo Directions</h3>
+            <p>Use these as optional ideas when you want the project to feel bigger and more impressive.</p>
+        </div>
+
+        <div class="optional-list">
+            <div class="optional-item">
+                <h4>Executive Summary Mode</h4>
+                <p>Use a concise policy excerpt for a clean management-style dashboard.</p>
+            </div>
+            <div class="optional-item">
+                <h4>Full Compliance Mode</h4>
+                <p>Paste a long policy library to stress-test domain grouping and evidence assignment.</p>
+            </div>
+            <div class="optional-item">
+                <h4>Training Mode</h4>
+                <p>Use the correction memory later to improve mapping consistency without retraining a model.</p>
+            </div>
+        </div>
+    </article>
+</section>
+
+<section id="feature-grid" class="feature-grid reveal">
+    <article class="feature-card feature-card--purple">
+        <h3>Overview + 3D Cards</h3>
+        <p>Large metrics, layered panels, glow accents, and depth-focused styling for a stronger SaaS-like look.</p>
+    </article>
+    <article class="feature-card feature-card--cyan">
+        <h3>Pie + Bar Charts</h3>
+        <p>Built-in CSS pie charts and bar visuals for posture, risk, and domain breakdowns.</p>
+    </article>
+    <article class="feature-card feature-card--green">
+        <h3>Domain Segmentation</h3>
+        <p>Findings are separated into governance, identity, monitoring, resilience, cloud, and physical sections.</p>
+    </article>
+    <article class="feature-card feature-card--orange">
+        <h3>Priority Roadmap</h3>
+        <p>Critical and high-value items are promoted into a remediation-first section near the top.</p>
+    </article>
+    <article class="feature-card feature-card--rose">
+        <h3>Massive Local Library</h3>
+        <p>No external AI dependency. Everything runs from your expanded local keyword and domain library.</p>
+    </article>
+    <article class="feature-card feature-card--gold">
+        <h3>GitHub-Ready Demo</h3>
+        <p>Designed to look polished in screenshots, walkthroughs, and public repository showcases.</p>
+    </article>
+</section>
+{% endblock %}

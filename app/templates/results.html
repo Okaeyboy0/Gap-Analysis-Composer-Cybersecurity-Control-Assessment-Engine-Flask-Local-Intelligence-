@@ -1,0 +1,14 @@
+<h1>Results</h1>
+<table border="1">
+<tr>
+<th>Control</th><th>Required</th><th>Gap</th><th>Risk</th>
+</tr>
+{% for r in results %}
+<tr>
+<td>{{ r.control }}</td>
+<td>{{ r.required }}</td>
+<td>{{ r.gap }}</td>
+<td>{{ r.risk }}</td>
+</tr>
+{% endfor %}
+</table>

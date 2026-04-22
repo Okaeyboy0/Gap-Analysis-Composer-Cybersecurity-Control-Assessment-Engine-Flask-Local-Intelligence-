@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gap Analysis Printable Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #111827;
+            margin: 28px;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3 {
+            margin-bottom: 8px;
+        }
+
+        .meta {
+            margin-bottom: 22px;
+            color: #374151;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 12px;
+            background: #f9fafb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+        }
+
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f3f4f6;
+        }
+
+        ul {
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gap Analysis Report</h1>
+    <div class="meta">
+        <div><strong>Source:</strong> {{ analysis_source }}</div>
+    </div>
+
+    <div class="summary-grid">
+        <div class="card"><strong>Current Posture</strong><br>{{ summary.current_posture }}%</div>
+        <div class="card"><strong>Projected Posture</strong><br>{{ summary.projected_posture }}%</div>
+        <div class="card"><strong>Improvement</strong><br>+{{ summary.improvement }}%</div>
+        <div class="card"><strong>Total Controls</strong><br>{{ summary.total_controls }}</div>
+    </div>
+
+    <h2>Extracted Controls</h2>
+    {% for item in extracted_controls %}
+        <div class="card" style="margin-bottom: 10px;">
+            <h3>{{ item.control }}</h3>
+            <div><strong>Domain:</strong> {{ item.domain }}</div>
+            <div><strong>Scope:</strong> {{ item.scope }}</div>
+            <div><strong>Target:</strong> {{ item.target_value }}</div>
+            <div><strong>Description:</strong> {{ item.description }}</div>
+            {% if item.evidence %}
+                <div><strong>Evidence:</strong></div>
+                <ul>
+                    {% for ev in item.evidence %}
+                        <li>{{ ev }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    {% endfor %}
+
+    <h2>Detailed Findings</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Control</th>
+                <th>Domain</th>
+                <th>Current</th>
+                <th>Gap</th>
+                <th>Risk</th>
+                <th>Score</th>
+                <th>Recommendation</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in results %}
+            <tr>
+                <td>{{ item.control }}</td>
+                <td>{{ item.domain }}</td>
+                <td>{{ item.current_status }}</td>
+                <td>{{ item.gap_status }}</td>
+                <td>{{ item.risk_label }}</td>
+                <td>{{ item.risk_score }}</td>
+                <td>{{ item.recommendation }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        window.print();
+    </script>
+</body>
+</html>

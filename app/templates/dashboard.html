@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-nav reveal">
+    <a href="#overview">Overview</a>
+    <a href="#visuals">Visuals</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#domains">Domains</a>
+    <a href="#controls">Controls</a>
+    <a href="#findings">Findings</a>
+    <a href="#environment">Environment</a>
+</section>
+
+<section id="overview" class="dashboard-header hero-panel reveal">
+    <div class="hero-panel__content">
+        <span class="hero-tag">Assessment Summary</span>
+        <h2>Gap Analysis Results</h2>
+        <p>{{ analysis_source }}</p>
+    </div>
+
+    <div class="hero-panel__actions">
+        <button class="btn-secondary" id="export-json-btn" type="button">Export JSON</button>
+        <button class="btn-secondary" id="export-csv-btn" type="button">Export CSV</button>
+        <button class="btn-primary" id="print-report-btn" type="button">Open Printable Report</button>
+    </div>
+</section>
+
+<section class="metric-grid-3d reveal">
+    <article class="metric-3d metric-3d--purple">
+        <p>Current Posture</p>
+        <h3>{{ display_metrics.current_posture }}%</h3>
+        <span>Current control maturity</span>
+    </article>
+
+    <article class="metric-3d metric-3d--cyan">
+        <p>Projected Posture</p>
+        <h3>{{ display_metrics.projected_posture }}%</h3>
+        <span>Estimated after remediation</span>
+    </article>
+
+    <article class="metric-3d metric-3d--gold">
+        <p>Improvement Potential</p>
+        <h3>+{{ display_metrics.improvement }}%</h3>
+        <span>Gap closure opportunity</span>
+    </article>
+
+    <article class="metric-3d metric-3d--green">
+        <p>Fully Compliant Controls</p>
+        <h3>{{ display_metrics.fully_compliant_rate }}%</h3>
+        <span>Controls fully meeting extracted requirements</span>
+    </article>
+
+    <article class="metric-3d metric-3d--orange">
+        <p>Partially Implemented</p>
+        <h3>{{ display_metrics.partially_implemented_rate }}%</h3>
+        <span>Compliant + partial controls</span>
+    </article>
+
+    <article class="metric-3d metric-3d--rose">
+        <p>Risk Exposure</p>
+        <h3>{{ display_metrics.risk_pressure }}</h3>
+        <span>Average weighted risk score</span>
+    </article>
+</section>
+
+<section id="visuals" class="visual-grid reveal">
+    <article class="content-card">
+        <div class="section-header">
+            <span class="section-kicker">Section 01</span>
+            <h3>Gap Composition</h3>
+            <p>Pie-style distribution of required control status.</p>
+        </div>
+
+        <div class="chart-block">
+            <div class="pie-chart" style="background: {{ gap_chart_style }};">
+                <div class="pie-chart__center">
+                    <strong>{{ summary.total_controls }}</strong>
+                    <span>Controls</span>
+                </div>
+            </div>
+
+            <div class="chart-legend">
+                {% for item in gap_segments %}
+                <div class="legend-row">
+                    <span><span class="legend-dot" style="background: {{ item.color }};"></span>{{ item.label }}</span>
+                    <strong>{{ item.value }} ({{ item.percent }}%)</strong>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </article>
+
+    <article class="content-card">
+        <div class="section-header">
+            <span class="section-kicker">Section 02</span>
+            <h3>Risk Composition</h3>
+            <p>Weighted distribution of current risk levels.</p>
+        </div>
+
+        <div class="chart-block">
+            <div class="pie-chart" style="background: {{ risk_chart_style }};">
+                <div class="pie-chart__center">
+                    <strong>{{ display_metrics.risk_pressure }}</strong>
+                    <span>Avg Risk</span>
+                </div>
+            </div>
+
+            <div class="chart-legend">
+                {% for item in risk_segments %}
+                <div class="legend-row">
+                    <span><span class="legend-dot" style="background: {{ item.color }};"></span>{{ item.label }}</span>
+                    <strong>{{ item.value }} ({{ item.percent }}%)</strong>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </article>
+</section>
+
+<section class="visual-grid reveal">
+    <article class="content-card">
+        <div class="section-header">
+            <span class="section-kicker">Section 03</span>
+            <h3>Domain Radar</h3>
+            <p>Visual maturity by major security domain.</p>
+        </div>
+
+        <div class="radar-wrap">
+            <canvas id="radarChart" width="420" height="420"></canvas>
+        </div>
+    </article>
+
+    <article class="content-card">
+        <div class="section-header">
+            <span class="section-kicker">Section 04</span>
+            <h3>Gap Breakdown</h3>
+            <p>Quick posture distribution by control state.</p>
+        </div>
+
+        <div class="stack-bars">
+            {% for item in gap_segments %}
+            <div class="bar-block">
+                <div class="bar-head">
+                    <span>{{ item.label }}</span>
+                    <strong>{{ item.value }}</strong>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-fill" style="width: {{ item.percent }}%; background: {{ item.color }};"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="section-header section-header--spaced">
+            <h3>Risk Breakdown</h3>
+            <p>Weighted risk distribution across extracted controls.</p>
+        </div>
+
+        <div class="stack-bars">
+            {% for item in risk_segments %}
+            <div class="bar-block">
+                <div class="bar-head">
+                    <span>{{ item.label }}</span>
+                    <strong>{{ item.value }}</strong>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-fill" style="width: {{ item.percent }}%; background: {{ item.color }};"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+
+<section id="roadmap" class="content-card reveal">
+    <div class="section-header">
+        <span class="section-kicker">Section 05</span>
+        <h3>Priority Roadmap</h3>
+        <p>Most important controls to address first based on current risk and impact.</p>
+    </div>
+
+    <div class="priority-grid">
+        {% for item in top_priorities %}
+        <article class="priority-card">
+            <div class="priority-card__top">
+                <h4>{{ item.control }}</h4>
+                <span class="status-pill risk-{{ item.risk_label|lower }}">{{ item.risk_label }}</span>
+            </div>
+            <p class="priority-card__scope">{{ item.scope }}</p>
+            <p class="priority-card__body">{{ item.recommendation }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="domains" class="content-card reveal">
+    <div class="section-header">
+        <span class="section-kicker">Section 06</span>
+        <h3>Findings by Domain</h3>
+        <p>Break the environment into clearer security domains for easier review and demo storytelling.</p>
+    </div>
+
+    <div class="domain-grid">
+        {% for row in domain_summary %}
+        <article class="domain-card">
+            <h4>{{ row.domain }}</h4>
+            <div class="domain-card__meta">
+                <span>{{ row.total }} controls</span>
+                <span>{{ row.missing }} missing</span>
+                <span>{{ row.avg_score }} avg risk</span>
+            </div>
+
+            <div class="domain-track">
+                {% if row.total %}
+                    <span class="track-segment track-green" style="width: {{ (row.compliant / row.total * 100) }}%"></span>
+                    <span class="track-segment track-gold" style="width: {{ (row.partial / row.total * 100) }}%"></span>
+                    <span class="track-segment track-orange" style="width: {{ (row.weak / row.total * 100) }}%"></span>
+                    <span class="track-segment track-rose" style="width: {{ (row.missing / row.total * 100) }}%"></span>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="controls" class="content-card reveal">
+    <div class="section-header">
+        <span class="section-kicker">Section 07</span>
+        <h3>Required Controls by Domain</h3>
+        <p>Expanded library output, grouped and collapsed to keep the interface understandable.</p>
+    </div>
+
+    <div class="accordion-list">
+        {% for domain, items in grouped_extracted_controls.items() %}
+        <details class="accordion-item" {% if loop.first %}open{% endif %}>
+            <summary>
+                <span>{{ domain }}</span>
+                <span class="summary-count">{{ items|length }} controls</span>
+            </summary>
+
+            <div class="accordion-content">
+                <div class="card-grid-3">
+                    {% for item in items %}
+                    <article class="control-card">
+                        <div class="control-card__top">
+                            <h4>{{ item.control }}</h4>
+                            <span class="weight-chip">W{{ item.weight }}</span>
+                        </div>
+
+                        <p><strong>Scope:</strong> {{ item.scope }}</p>
+                        <p><strong>Target:</strong> {{ item.target_value }}</p>
+                        <p><strong>Primary Requirement:</strong> {{ item.description }}</p>
+
+                        {% if item.evidence %}
+                        <details class="nested-evidence">
+                            <summary>Show Evidence</summary>
+                            <ul>
+                                {% for ev in item.evidence %}
+                                <li>{{ ev }}</li>
+                                {% endfor %}
+                            </ul>
+                        </details>
+                        {% endif %}
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </details>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="findings" class="content-card reveal">
+    <div class="section-header">
+        <span class="section-kicker">Section 08</span>
+        <h3>Detailed Findings</h3>
+        <p>Full table for technical review, debugging, and formal reporting.</p>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Control</th>
+                    <th>Domain</th>
+                    <th>Required</th>
+                    <th>Current</th>
+                    <th>Gap</th>
+                    <th>Risk</th>
+                    <th>Score</th>
+                    <th>Scope</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in results %}
+                <tr>
+                    <td>{{ item.control }}</td>
+                    <td>{{ item.domain }}</td>
+                    <td>{{ item.required_status }}</td>
+                    <td>{{ item.current_status }}</td>
+                    <td><span class="status-pill gap-{{ item.gap_status|lower }}">{{ item.gap_status }}</span></td>
+                    <td><span class="status-pill risk-{{ item.risk_label|lower }}">{{ item.risk_label }}</span></td>
+                    <td>{{ item.risk_score }}</td>
+                    <td>{{ item.scope }}</td>
+                    <td>{{ item.recommendation }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="environment" class="workspace-grid reveal">
+    <article class="content-card">
+        <div class="section-header">
+            <span class="section-kicker">Section 09</span>
+            <h3>Current Environment Snapshot</h3>
+            <p>Current-state values used in this assessment run.</p>
+        </div>
+
+        <div class="card-grid-3">
+            {% for item in current_state_preview %}
+            <article class="state-tile">
+                <h4>{{ item.control }}</h4>
+                <p><strong>Implemented:</strong> {{ item.implemented }}</p>
+                <p><strong>Maturity:</strong> {{ item.maturity }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="content-card">
+        <div class="section-header">
+            <span class="section-kicker">Section 10</span>
+            <h3>Optional Learning Console</h3>
+            <p>
+                The demo does not continuously retrain weights like a learning model.
+                Instead, it can store local corrections and reuse them as structured memory.
+            </p>
+        </div>
+
+        <form id="learning-feedback-form" class="stack-form">
+            <label class="field-label" for="feedback-sentence">Policy Sentence / Clause</label>
+            <textarea id="feedback-sentence" name="sentence" rows="5" class="field-textarea" placeholder="Paste the exact sentence that was classified wrongly..."></textarea>
+
+            <label class="field-label" for="feedback-control">Correct Control</label>
+            <select id="feedback-control" name="control" class="field-input">
+                {% for control in supported_controls %}
+                <option value="{{ control }}">{{ control }}</option>
+                {% endfor %}
+            </select>
+
+            <label class="field-label" for="feedback-scope">Correct Scope</label>
+            <input id="feedback-scope" name="scope" type="text" class="field-input" placeholder="Example: all remote and privileged accounts">
+
+            <label class="field-label" for="feedback-target">Correct Target Value</label>
+            <input id="feedback-target" name="target_value" type="text" class="field-input" placeholder="Example: enabled">
+
+            <label class="field-label" for="feedback-description">Better Description</label>
+            <input id="feedback-description" name="description" type="text" class="field-input" placeholder="Short requirement summary">
+
+            <div class="form-actions">
+                <button class="btn-primary" type="submit">Store Local Correction</button>
+            </div>
+
+            <div id="learning-feedback-message" class="feedback-message"></div>
+        </form>
+    </article>
+</section>
+{% endblock %}

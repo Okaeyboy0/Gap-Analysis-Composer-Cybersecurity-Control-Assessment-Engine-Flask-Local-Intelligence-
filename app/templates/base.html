@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gap Analysis Composer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="scene-gradient gradient-one"></div>
+    <div class="scene-gradient gradient-two"></div>
+    <div class="scene-grid"></div>
+
+    <div class="page-shell">
+        <aside class="sidebar">
+            <div class="logo-wrap">
+                <h1>Gap Analysis Composer</h1>
+                <p>Massive Local-Library Demo for Cybersecurity Assessment</p>
+            </div>
+
+            <nav class="nav-links">
+                <a href="{{ url_for('main.index') }}">Workbench</a>
+                <a href="{{ url_for('main.dashboard') }}">Demo Dashboard</a>
+                <a href="{{ url_for('main.analyzing') }}">Loading View</a>
+            </nav>
+
+            <div class="sidebar-note">
+                <h3>Core Flow</h3>
+                <p>Policy → Local Parser → Required State → Comparison → Risk → Recommendations</p>
+                <p>No API required. Built for demo scale, GitHub showcase, and local iteration.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script>
+        window.APP_ANALYSIS_DATA = {
+            results: {{ (results if results is defined else []) | tojson }},
+            summary: {{ (summary if summary is defined else {}) | tojson }},
+            extracted_controls: {{ (extracted_controls if extracted_controls is defined else []) | tojson }},
+            analysis_source: {{ (analysis_source if analysis_source is defined else "Unknown") | tojson }},
+            radar_series: {{ (radar_series if radar_series is defined else []) | tojson }}
+        };
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
